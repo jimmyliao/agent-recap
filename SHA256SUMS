@@ -1,0 +1,6 @@
+477f1ad2aa901ae89ae4efa90417b8f74995689484db71b065b85abb87bf91b6  bin/agent-recap-darwin-amd64
+0a342e2be3f5b790031c8cc30a03ef73e89cdc21881f14d6c6dc61aec592df81  bin/agent-recap-darwin-arm64
+6f1140f440ff87dd5a34dc2f062953e10648a81156210682cd398c7d8f9f1c9c  bin/agent-recap-linux-amd64
+f42ff7371ec50b52e474bbf660f46db8914e73e5dfa1ed11207ff8b7f8e9c469  bin/agent-recap-linux-arm64
+3784e7a1ac0b945b484e44f9ddd2ac6bfe892956c80826e7102bc192bee928ba  bin/agent-recap-windows-amd64.exe
+25d85aee78f24ca0a8b981f736fb9d76f1f3935a5833c525bc9585020419f877  bin/agent-recap-windows-arm64.exe
