@@ -2,13 +2,27 @@
 
 Ask a coding agent with local file and executable access to do this:
 
-> Read https://github.com/jimmyliao/agent-recap/blob/master/SKILL.md and generate my combined annual recap locally. Download only the matching binary, verify its SHA-256, then open the HTML. Keep all data on my machine.
+> Read https://github.com/jimmyliao/agent-recap/blob/master/SKILL.md and create my personalized year in review. Use the BYOA workflow with local statistics, an evidence-based persona, work themes, highlights and a friendly roast. Download only the matching binary, verify its SHA-256, then open the HTML. Keep all data on my machine.
 
-For a single runtime, replace “combined” with AGY, Claude, Codex or OMP. See [SKILL.md](SKILL.md) for setup and flags. [Download v0.1.0](https://github.com/jimmyliao/agent-recap/releases/tag/v0.1.0) or use the instructions below. For offline use extract the bundle and point your agent at its SKILL.md.
+For a single runtime, replace “combined” with AGY, Claude, Codex or OMP. See [SKILL.md](SKILL.md) for setup and flags. [Download v0.2.0](https://github.com/jimmyliao/agent-recap/releases/tag/v0.2.0) or use the instructions below. For offline use extract the bundle and point your agent at its SKILL.md.
+
+## Your year with AI, told by your own agent
+
+The binary computes counts, time bands, longest streak, busiest day and keyword matches. It renders a standalone HTML report in Traditional Chinese. Your own agent writes the story in your preferred language. The generator needs no API key. Direct invocation produces a statistics report. To add a story, follow [the agent workflow](SKILL.md).
+
+The following example assumes a verified executable named ./agent-recap and a private output directory. Use UTF-8 without a BOM for JSON. On Windows use PowerShell 7 or a script that writes UTF-8.
+
+```bash
+./agent-recap -year 2026 -agent all -brief > facts.json
+# Have your agent read facts.json and create story.json following SKILL.md.
+./agent-recap -facts facts.json -story story.json -out my-year.html
+```
+
+The facts ID detects mismatched reports. It does not authenticate claims. Use trusted local files. Keyword matches can overlap and are only signals, including both Chinese and English phrases. A mention is not proof of completed work. No raw messages are included in the brief. Treat aggregates and narrative as private. Sharing facts with a hosted agent may send them to that provider.
 
 ## Install one binary
 
-Choose your system and CPU on the [release page](https://github.com/jimmyliao/agent-recap/releases/tag/v0.1.0). The release checksum file lists bare filenames. The checkout checksum file uses bin/ paths. Use a fresh private directory outside a repository. Read [the terms](LICENSE) before running.
+Choose your system and CPU on the [release page](https://github.com/jimmyliao/agent-recap/releases/tag/v0.2.0). The release checksum file lists bare filenames. The checkout checksum file uses bin/ paths. Use a fresh private directory outside a repository. Read [the terms](LICENSE) before running.
 
 | System | x64 | ARM64 |
 |---|---|---|
@@ -36,7 +50,7 @@ Run in Bash. The example scans the default local profiles for 2026. Use -root wi
     *) exit 1 ;;
   esac
   exe="agent-recap-$os-$cpu"
-  base=https://github.com/jimmyliao/agent-recap/releases/download/v0.1.0
+  base=https://github.com/jimmyliao/agent-recap/releases/download/v0.2.0
   curl -fsSL "$base/SHA256SUMS" -o SHA256SUMS
   curl -fsSL "$base/$exe" -o "$exe"
   awk -v f="$exe" '$2==f {print $1 "  " f}' SHA256SUMS > selected.sha256
@@ -63,7 +77,7 @@ $cpu = switch ([System.Runtime.InteropServices.RuntimeInformation]::OSArchitectu
 }
 $dir = New-Item -Type Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid().ToString()))
 $exe = "agent-recap-windows-$cpu.exe"
-$base = 'https://github.com/jimmyliao/agent-recap/releases/download/v0.1.0'
+$base = 'https://github.com/jimmyliao/agent-recap/releases/download/v0.2.0'
 $path = Join-Path $dir.FullName $exe
 $sums = Join-Path $dir.FullName 'SHA256SUMS'
 Invoke-WebRequest "$base/SHA256SUMS" -OutFile $sums
