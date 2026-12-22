@@ -90,7 +90,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Generation failed' }
 Write-Output $report
 ```
 
-Move the report to a private folder to keep it. Open it in a browser and click Play. To regenerate an existing Agent Recap, add -refresh. For one runtime use -agent agy, claude, codex or omp.
+Move the report to a private folder to keep it. Click 播放年度回顧 to start a full-window slideshow. Use arrow keys to move, Space to pause, Esc to exit, or append #play to the file URL. To regenerate an existing Agent Recap, add -refresh. For one runtime use -agent agy, claude, codex or omp.
 
 ## Coverage and privacy
 
