@@ -1,10 +1,22 @@
 # Agent Recap · Jimmy Liao
 
-Ask a coding agent with local file and executable access to do this:
+Copy **one sentence** below and paste it to your coding agent (AGY, Claude Code, Codex, or OMP):
 
-> Read https://github.com/jimmyliao/agent-recap/blob/master/SKILL.md and create my personalized year in review. Use the BYOA workflow with local statistics, an evidence-based persona, work themes, highlights and a friendly roast. Download only the matching binary, verify its SHA-256, then open the HTML. Keep all data on my machine.
+**繁體中文**
 
-For a single runtime, replace “combined” with AGY, Claude, Codex or OMP. See [SKILL.md](SKILL.md) for setup and flags. [Download v0.2.0](https://github.com/jimmyliao/agent-recap/releases/tag/v0.2.0) or use the instructions below. For offline use extract the bundle and point your agent at its SKILL.md.
+```text
+讀 https://github.com/jimmyliao/agent-recap/blob/master/SKILL.md，只在本機幫我產出 2026 年的 AI 年報並打開 HTML 互動簡報（可按「播放年度回顧」或加 #play 瀏覽）。
+```
+
+**English**
+
+```text
+Read https://github.com/jimmyliao/agent-recap/blob/master/SKILL.md, generate my 2026 AI year-in-review locally (no data leaves my machine), and open the interactive HTML slideshow.
+```
+
+> **Single runtime:** replace “2026 年的 AI 年報 / 2026 AI year-in-review” with a specific tool (`agy`, `claude`, `codex`, or `omp`). For offline use, extract the bundle and point your agent at its `SKILL.md`. See [SKILL.md](SKILL.md) for the full BYOA workflow and flags, or [Download v0.2.0](https://github.com/jimmyliao/agent-recap/releases/tag/v0.2.0).
+
+**Interactive Slides & Sharing:** The output is a **single standalone HTML file** — click **播放年度回顧** (or append `#play` to the file URL) for a full-window slideshow with charts, milestones, arrow keys, `Space` to pause, and `Esc` to exit. Share the HTML file directly or capture the summary card; no API key or server is required.
 
 ## Your year with AI, told by your own agent
 
