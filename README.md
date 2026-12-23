@@ -14,7 +14,7 @@ Copy **one sentence** below and paste it to your coding agent (AGY, Claude Code,
 Read https://github.com/jimmyliao/agent-recap/blob/master/SKILL.md, generate my 2026 AI year-in-review locally (no data leaves my machine), and open the interactive HTML slideshow.
 ```
 
-> **Single runtime:** replace “2026 年的 AI 年報 / 2026 AI year-in-review” with a specific tool (`agy`, `claude`, `codex`, or `omp`). For offline use, extract the bundle and point your agent at its `SKILL.md`. See [SKILL.md](SKILL.md) for the full BYOA workflow and flags, or [Download v0.2.0](https://github.com/jimmyliao/agent-recap/releases/tag/v0.2.0).
+> **Single runtime:** replace “2026 年的 AI 年報 / 2026 AI year-in-review” with a specific tool (`agy`, `claude`, `codex`, or `omp`). For offline use, extract the bundle and point your agent at its `SKILL.md`. See [SKILL.md](SKILL.md) for the full BYOA workflow and flags, or [Download v0.2.1](https://github.com/jimmyliao/agent-recap/releases/tag/v0.2.1).
 
 **Interactive Slides & Sharing:** The output is a **single standalone HTML file** — click **播放年度回顧** (or append `#play` to the file URL) for a full-window slideshow with charts, milestones, arrow keys, `Space` to pause, and `Esc` to exit. Share the HTML file directly or capture the summary card; no API key or server is required.
 
@@ -34,7 +34,7 @@ The facts ID detects mismatched reports. It does not authenticate claims. Use tr
 
 ## Install one binary
 
-Choose your system and CPU on the [release page](https://github.com/jimmyliao/agent-recap/releases/tag/v0.2.0). The release checksum file lists bare filenames. The checkout checksum file uses bin/ paths. Use a fresh private directory outside a repository. Read [the terms](LICENSE) before running.
+Choose your system and CPU on the [release page](https://github.com/jimmyliao/agent-recap/releases/tag/v0.2.1). The release checksum file lists bare filenames. The checkout checksum file uses bin/ paths. Use a fresh private directory outside a repository. Read [the terms](LICENSE) before running.
 
 | System | x64 | ARM64 |
 |---|---|---|
@@ -62,7 +62,7 @@ Run in Bash. The example scans the default local profiles for 2026. Use -root wi
     *) exit 1 ;;
   esac
   exe="agent-recap-$os-$cpu"
-  base=https://github.com/jimmyliao/agent-recap/releases/download/v0.2.0
+  base=https://github.com/jimmyliao/agent-recap/releases/download/v0.2.1
   curl -fsSL "$base/SHA256SUMS" -o SHA256SUMS
   curl -fsSL "$base/$exe" -o "$exe"
   awk -v f="$exe" '$2==f {print $1 "  " f}' SHA256SUMS > selected.sha256
@@ -89,7 +89,7 @@ $cpu = switch ([System.Runtime.InteropServices.RuntimeInformation]::OSArchitectu
 }
 $dir = New-Item -Type Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid().ToString()))
 $exe = "agent-recap-windows-$cpu.exe"
-$base = 'https://github.com/jimmyliao/agent-recap/releases/download/v0.2.0'
+$base = 'https://github.com/jimmyliao/agent-recap/releases/download/v0.2.1'
 $path = Join-Path $dir.FullName $exe
 $sums = Join-Path $dir.FullName 'SHA256SUMS'
 Invoke-WebRequest "$base/SHA256SUMS" -OutFile $sums
